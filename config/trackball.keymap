@@ -1,5 +1,6 @@
 #include "keys_ru.h"
 #include <dt-bindings/zmk/input_transform.h>
+#include <dt-bindings/zmk/matrix_transform.h>
 #include <input/processors.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
@@ -7,6 +8,16 @@
 #include <dt-bindings/zmk/pointing.h>
 
 / {
+    default_transform: matrix_transform {
+        compatible = "zmk,matrix-transform";
+        rows = <1>;
+        columns = <6>;
+        map = <
+            RC(0, 0) RC(0, 1) RC(0, 2)
+            RC(0, 3) RC(0, 4) RC(0, 5)
+        >;
+    };
+
     behaviors {
         adj1: adj1 {
             compatible = "zmk,behavior-tap-dance";
@@ -62,7 +73,7 @@
 
         base {
             bindings = <
-&mkp MB1  &hold_mo_tap_mkp 2 MB2
+&mkp MB1  &hold_mo_tap_mkp 2 MB2  &none  &none  &none  &none
             >;
 
             display-name = "Base";
@@ -70,7 +81,7 @@
 
         scroll {
             bindings = <
-&trans  &trans
+&trans  &trans  &none  &none  &none  &none
             >;
 
             display-name = "Scroll";
@@ -78,7 +89,7 @@
 
         sniper {
             bindings = <
-&trans  &trans
+&trans  &trans  &none  &none  &none  &none
             >;
 
             display-name = "Sniper";
@@ -86,7 +97,7 @@
 
         adjust {
             bindings = <
-&adj1  &adj2
+&adj1  &adj2  &none  &none  &none  &none
             >;
 
             label = "Adjust";
